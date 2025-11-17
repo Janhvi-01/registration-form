@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Registration Form</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e5ee;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #6a11cb;
+            outline: none;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: linear-gradient(to right, #5a0db9, #1c6ae4);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .result-container {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #6a11cb;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .detail-item {
+            margin-bottom: 15px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .success-message {
+            text-align: center;
+            color: #28a745;
+            font-weight: 600;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .result-details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-user-plus"></i> Online Registration</h1>
+            <p>Fill out the form below to complete your registration</p>
+        </div>
+
+        <div class="card">
+            <form id="registrationForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span style="color: red;">*</span></label>
+                        <input type="text" id="firstName" name="firstName" required>
+                        <div class="error" id="firstNameError">Please enter your first name</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span style="color: red;">*</span></label>
+                        <input type="text" id="lastName" name="lastName" required>
+                        <div class="error" id="lastNameError">Please enter your last name</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span style="color: red;">*</span></label>
+                    <input type="email" id="email" name="email" required>
+                    <div class="error" id="emailError">Please enter a valid email address</div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number <span style="color: red;">*</span></label>
+                        <input type="tel" id="phone" name="phone" required>
+                        <div class="error" id="phoneError">Please enter a valid phone number</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="dob">Date of Birth <span style="color: red;">*</span></label>
+                        <input type="date" id="dob" name="dob" required>
+                        <div class="error" id="dobError">Please select your date of birth</div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="country">Country <span style="color: red;">*</span></label>
+                        <select id="country" name="country" required>
+                            <option value="">Select Country</option>
+                            <option value="USA">United States</option>
+                            <option value="UK">United Kingdom</option>
+                            <option value="Canada">Canada</option>
+                            <option value="Australia">Australia</option>
+                            <option value="Germany">Germany</option>
+                            <option value="France">France</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div class="error" id="countryError">Please select your country</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="education">Education Level</label>
+                    <select id="education" name="education">
+                        <option value="">Select Education Level</option>
+                        <option value="High School">High School</option>
+                        <option value="Associate Degree">Associate Degree</option>
+                        <option value="Bachelor's Degree">Bachelor's Degree</option>
+                        <option value="Master's Degree">Master's Degree</option>
+                        <option value="Doctorate">Doctorate</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="comments">Additional Comments</label>
+                    <textarea id="comments" name="comments" rows="4" placeholder="Any additional information you'd like to share..."></textarea>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Submit Registration
+                </button>
+            </form>
+        </div>
+
+        <div class="result-container" id="resultContainer">
+            <div class="result-card">
+                <div class="result-header">
+                    <h2><i class="fas fa-check-circle"></i> Registration Successful!</h2>
+                    <p>Thank you for registering. Here are your details:</p>
+                </div>
+                
+                <div class="success-message">
+                    <i class="fas fa-check"></i> Your registration has been submitted successfully!
+                </div>
+                
+                <div class="result-details" id="resultDetails">
+                    <!-- Results will be displayed here -->
+                </div>
+                
+                <button class="btn" id="newRegistrationBtn" style="margin-top: 20px;">
+                    <i class="fas fa-plus"></i> New Registration
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Online Registration Form &copy; 2023</p>
+    </div>
+
+    <script>
+        $(document).ready(function() {
+            // Form validation
+            $('#registrationForm').on('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // Reset errors
+                $('.error').hide();
+                
+                // Validate required fields
+                if ($('#firstName').val().trim() === '') {
+                    $('#firstNameError').show();
+                    isValid = false;
+                }
+                
+                if ($('#lastName').val().trim() === '') {
+                    $('#lastNameError').show();
+                    isValid = false;
+                }
+                
+                if ($('#email').val().trim() === '' || !isValidEmail($('#email').val())) {
+                    $('#emailError').show();
+                    isValid = false;
+                }
+                
+                if ($('#phone').val().trim() === '') {
+                    $('#phoneError').show();
+                    isValid = false;
+                }
+                
+                if ($('#dob').val().trim() === '') {
+                    $('#dobError').show();
+                    isValid = false;
+                }
+                
+                if ($('#country').val().trim() === '') {
+                    $('#countryError').show();
+                    isValid = false;
+                }
+                
+                if (isValid) {
+                    // Process the form
+                    processForm();
+                }
+            });
+            
+            // Email validation function
+            function isValidEmail(email) {
+                const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                return re.test(String(email).toLowerCase());
+            }
+            
+            // Process form data
+            function processForm() {
+                // Collect form data
+                const formData = {
+                    firstName: $('#firstName').val(),
+                    lastName: $('#lastName').val(),
+                    email: $('#email').val(),
+                    phone: $('#phone').val(),
+                    dob: $('#dob').val(),
+                    country: $('#country').val(),
+                    gender: $('#gender').val(),
+                    address: $('#address').val(),
+                    education: $('#education').val(),
+                    comments: $('#comments').val()
+                };
+                
+                // Display results
+                displayResults(formData);
+                
+                // In a real application, you would send this data to a PHP backend
+                // For this demo, we're just displaying the results
+                
+                // Show success message and results
+                $('#resultContainer').show();
+                $('html, body').animate({
+                    scrollTop: $('#resultContainer').offset().top
+                }, 1000);
+            }
+            
+            // Display form results
+            function displayResults(data) {
+                let resultHTML = '';
+                
+                resultHTML += `
+                    <div class="detail-item">
+                        <div class="detail-label">Full Name</div>
+                        <div class="detail-value">${data.firstName} ${data.lastName}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Email Address</div>
+                        <div class="detail-value">${data.email}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Phone Number</div>
+                        <div class="detail-value">${data.phone}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Date of Birth</div>
+                        <div class="detail-value">${formatDate(data.dob)}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Country</div>
+                        <div class="detail-value">${data.country}</div>
+                    </div>
+                `;
+                
+                if (data.gender) {
+                    resultHTML += `
+                        <div class="detail-item">
+                            <div class="detail-label">Gender</div>
+                            <div class="detail-value">${data.gender}</div>
+                        </div>
+                    `;
+                }
+                
+                if (data.address) {
+                    resultHTML += `
+                        <div class="detail-item">
+                            <div class="detail-label">Address</div>
+                            <div class="detail-value">${data.address}</div>
+                        </div>
+                    `;
+                }
+                
+                if (data.education) {
+                    resultHTML += `
+                        <div class="detail-item">
+                            <div class="detail-label">Education Level</div>
+                            <div class="detail-value">${data.education}</div>
+                        </div>
+                    `;
+                }
+                
+                if (data.comments) {
+                    resultHTML += `
+                        <div class="detail-item">
+                            <div class="detail-label">Additional Comments</div>
+                            <div class="detail-value">${data.comments}</div>
+                        </div>
+                    `;
+                }
+                
+                $('#resultDetails').html(resultHTML);
+            }
+            
+            // Format date for display
+            function formatDate(dateString) {
+                const options = { year: 'numeric', month: 'long', day: 'numeric' };
+                return new Date(dateString).toLocaleDateString(undefined, options);
+            }
+            
+            // New registration button
+            $('#newRegistrationBtn').on('click', function() {
+                $('#registrationForm')[0].reset();
+                $('#resultContainer').hide();
+                $('html, body').animate({
+                    scrollTop: $('.header').offset().top
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
